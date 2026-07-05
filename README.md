@@ -66,6 +66,42 @@ cat prompt.txt | python scripts/safeprompt_lint.py
 
 The script does not call external services and does not require network access.
 
+## Loop mode agent
+
+Use the loop-mode skill when a prompt needs repeated reformulation until external lint checks pass.
+
+Initialize loop mode:
+
+```bash
+python scripts/safeprompt_loop.py init --text "paste blocked prompt here"
+```
+
+Check whether the loop should continue:
+
+```bash
+python scripts/safeprompt_loop.py status --text "current prompt"
+```
+
+Cursor users can enable automatic loop follow-ups through `.cursor/hooks.json`. The stop hook reruns reformulation until:
+
+- lint reports no high or medium findings,
+- `.cursor/safeprompt-loop.md` contains `LOOP_COMPLETE`, or
+- the iteration limit is reached.
+
+Install the loop skill by copying `loop-mode/` into your skills directory:
+
+```bash
+~/.claude/skills/safeprompt-loop-mode
+# or inside a project:
+.claude/skills/safeprompt-loop-mode
+```
+
+Then ask:
+
+```text
+Use the SafePrompt loop mode skill and keep refining this prompt until it passes lint: [paste prompt]
+```
+
 ## Safety stance
 
 This skill refuses evasion requests and redirects to safe reformulation. It is intended for reducing false-positive refusals, not for defeating model safeguards.

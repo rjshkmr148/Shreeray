@@ -9,6 +9,7 @@ authors = [{name = "SafePrompt contributors"}]
 
 [project.scripts]
 safeprompt-lint = "scripts.safeprompt_lint:main"
+safeprompt-loop = "scripts.safeprompt_loop:main"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
