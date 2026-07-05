@@ -1,0 +1,4 @@
+.cursor/safeprompt-loop.md
+__pycache__/
+*.py[cod]
+.pytest_cache/
